@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>El Dado · collages</title>
+  <style>
+    :root { --rosa: #ffd1e8; --lila: #c8b6ff; --menta: #b8f2e6; --tinta: #1b1b3a; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, sans-serif; background: var(--tinta); color: var(--rosa); }
+    header { padding: 2.5rem 1.5rem 1rem; text-align: center; }
+    h1 { margin: 0; font-size: clamp(1.8rem, 5vw, 3rem); letter-spacing: .04em; }
+    header p { color: var(--menta); margin: .5rem 0 0; }
+    main { display: grid; gap: 1.25rem; padding: 1.5rem; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); max-width: 1200px; margin: 0 auto; }
+    figure { margin: 0; background: #262650; border-radius: 14px; overflow: hidden; }
+    figure img { width: 100%; display: block; aspect-ratio: 4 / 5; object-fit: cover; }
+    figcaption { padding: .8rem 1rem 1rem; font-size: .9rem; line-height: 1.45; white-space: pre-line; color: #f4eaff; }
+    figcaption small { display: block; margin-top: .6rem; color: var(--lila); }
+    a { color: var(--menta); }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>⬡ El Dado ⬡</h1>
+    <p>collages del álbum, una cara a la vez</p>
+  </header>
+  <main id="galeria"></main>
+  <script>
+    fetch('galeria.json').then(r => r.json()).then(items => {
+      const main = document.getElementById('galeria');
+      for (const it of items.slice().reverse()) {
+        const fig = document.createElement('figure');
+        const img = document.createElement('img');
+        img.src = it.imagen; img.alt = it.alt || ''; img.loading = 'lazy';
+        const cap = document.createElement('figcaption');
+        cap.textContent = it.texto || '';
+        const meta = document.createElement('small');
+        meta.textContent = `${it.fecha} · cara ${it.cara} · ${it.modo} `;
+        if (it.permalink) {
+          const a = document.createElement('a');
+          a.href = it.permalink; a.textContent = 'ver en Instagram';
+          meta.appendChild(a);
+        }
+        cap.appendChild(meta);
+        fig.append(img, cap);
+        main.appendChild(fig);
+      }
+    });
+  </script>
+</body>
+</html>
